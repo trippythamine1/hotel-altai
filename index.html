@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Гостиница «Алтай» | Официальный сайт</title>
+<script defer src="sweetalert2.all.min.js"></script>
+<script defer src="https://jquery.com"></script>
+<script defer src="https://cloudflare.com"></script>
+<script defer src="https://jsdelivr.net"></script>
+<style>
+:root{--glass:rgba(255,255,255,0.06);--border:rgba(110,231,183,0.18);--muted:rgba(255,255,255,0.65);--accent:#5eead4}
+*{box-sizing:border-box;margin:0;padding:0}
+::selection{background:rgba(94,234,212,.28);color:#fff}
+html{scroll-behavior:smooth;background:#171916}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:transparent;color:#fff;line-height:1.6;overflow-x:hidden}
+.ambient-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#171916}
+.blob{position:absolute;border-radius:50%;filter:blur(110px);opacity:.65;animation:drift 20s infinite alternate ease-in-out}
+.b1{width:55vw;height:55vw;background:#0f766e;top:-15%;left:-10%}
+.b2{width:52vw;height:52vw;background:#115e59;bottom:-15%;right:-10%;animation-delay:-7s;animation-duration:25s}
+.b3{width:45vw;height:45vw;background:#0e7490;top:30%;left:28%;animation-delay:-12s;animation-duration:22s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(6%,8%) scale(1.08)}100%{transform:translate(-5%,4%) scale(.95)}}
+@keyframes cascadeUp{0%{opacity:0;transform:translateY(28px) scale(.97)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+.navbar{position:sticky;top:0;z-index:100;background:rgba(23,25,22,.6);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid var(--border);padding:18px 0}
+.navbar .container{display:flex;justify-content:space-between;align-items:center}
+.brand{display:inline-block;font-size:1.25rem;font-weight:700;color:#fff;text-decoration:none;transition:transform .3s ease,color .35s ease,text-shadow .35s ease}
+.brand:hover{transform:translateY(-2px);color:var(--accent);text-shadow:0 0 18px rgba(94,234,212,.6)}
+.nav-menu{display:flex;gap:28px;align-items:center}
+.nav-link{display:inline-block;color:var(--accent);text-decoration:none;font-size:.95rem;font-weight:500;transition:transform .3s ease,opacity .3s,text-shadow .3s;opacity:.85}
+.nav-link:hover,.nav-link.active{transform:translateY(-3px);opacity:1;text-shadow:0 0 12px rgba(94,234,212,.45)}
+.burger{display:none;background:rgba(94,234,212,.12);border:1px solid var(--border);color:var(--accent);padding:6px 12px;border-radius:10px;font-size:1.2rem;cursor:pointer}
+.hero{padding:95px 0 75px;text-align:center}
+.badge{display:inline-block;padding:6px 16px;border-radius:50px;background:rgba(94,234,212,.1);border:1px solid var(--border);color:var(--accent);font-size:.82rem;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:24px}
+.hero h1{font-size:clamp(2.4rem,5vw,3.8rem);font-weight:700;letter-spacing:-1px;line-height:1.15;margin-bottom:20px}
+.hero p{font-size:1.15rem;color:var(--muted);max-width:600px;margin:0 auto 38px}
+.btn-glass{display:inline-block;padding:15px 36px;border-radius:50px;background:rgba(94,234,212,.14);border:1px solid rgba(94,234,212,.38);color:#fff;text-decoration:none;font-weight:600;transition:all .3s ease;backdrop-filter:blur(12px)}
+.btn-glass:hover{background:var(--accent);color:#0f1c1a;transform:translateY(-3px);box-shadow:0 10px 30px rgba(94,234,212,.25)}
+section{padding:45px 0}
+.sec-head{text-align:center;margin-bottom:44px}
+.sec-head h2{font-size:2.1rem;font-weight:700;margin-bottom:10px}
+.sec-head p{color:var(--muted)}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+
+.card,.about-drawer .card{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:22px;padding:30px;translate:0 0!important;transform:none!important;transition:translate .35s ease,background .35s ease,border-color .35s ease,box-shadow .35s ease!important}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(350px circle at var(--mx,50%) var(--my,50%),rgba(94,234,212,.14),transparent 65%);opacity:0;transition:opacity .35s ease;pointer-events:none}
+.card:hover::after{opacity:1}
+.card:hover,.about-drawer .card:hover{translate:0 -12px!important;transform:none!important;background:rgba(255,255,255,.13)!important;border-color:rgba(94,234,212,.55)!important;box-shadow:0 18px 36px rgba(0,0,0,.35),0 0 20px rgba(94,234,212,.15)!important}
+body.is-closing .card{pointer-events:none!important}
+.room-slider{position:relative;width:100%;height:195px;border-radius:14px;overflow:hidden;margin-bottom:18px;border:1px solid var(--border);background:rgba(0,0,0,.3);flex-shrink:0}
+.room-slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .45s ease,transform .45s ease;display:block}
+.room-slider img.active{opacity:1;transform:scale(1)}
+.sl-btn{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(15,28,26,.7);backdrop-filter:blur(8px);color:#fff;font-size:1.1rem;line-height:1;cursor:pointer;z-index:3;display:flex;align-items:center;justify-content:center;opacity:0;transition:all .25s ease}
+.card:hover .sl-btn{opacity:1}
+.sl-btn:hover{background:var(--accent);color:#0f1c1a;border-color:var(--accent)}
+.sl-prev{left:10px}.sl-next{right:10px}
+.sl-dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:3;padding:4px 8px;border-radius:50px;background:rgba(15,28,26,.6);backdrop-filter:blur(6px)}
+.sl-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45);transition:all .25s}
+.sl-dot.active{background:var(--accent);width:14px;border-radius:4px}
+.lbl{font-size:.78rem;color:var(--accent);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:10px;display:block}
+.card h3{font-size:1.35rem;margin-bottom:10px}
+.card p{color:var(--muted);font-size:.94rem;margin-bottom:22px}
+.price{margin-top:auto;font-size:1.45rem;font-weight:700;margin-bottom:20px;display:block}
+.price span{font-size:.9rem;font-weight:400;color:var(--muted)}
+.btn-outline{display:inline-block;padding:10px 22px;border-radius:50px;border:1px solid var(--border);color:var(--accent);text-decoration:none;font-size:.9rem;transition:all .25s ease}
+.btn-outline:hover{background:var(--accent);color:#0f1c1a}
+.score{font-size:2.3rem;font-weight:700;color:var(--accent);margin-bottom:6px}
+.src{font-weight:600;margin-bottom:8px;display:block}
+.about-drawer{display:block!important;max-height:0!important;opacity:0!important;overflow:hidden!important;padding:0!important;margin:0!important;pointer-events:none!important;transition:max-height .75s cubic-bezier(0.22,1,0.36,1),opacity .55s ease,padding .75s cubic-bezier(0.22,1,0.36,1)!important}
+.about-drawer.open{max-height:430px!important;opacity:1!important;padding:35px 0 45px!important;pointer-events:auto!important}
+.hero .badge,.hero h1,.hero p,.hero .btn-glass,section:not(.about-drawer) .sec-head,section:not(.about-drawer) .card,footer{opacity:0;animation:cascadeUp .65s cubic-bezier(0.22,1,0.36,1) forwards!important}
+.hero .badge{animation-delay:.04s!important}
+.hero h1{animation-delay:.10s!important}
+.hero p{animation-delay:.16s!important}
+.hero .btn-glass{animation-delay:.22s!important}
+section:not(.about-drawer) .sec-head{animation-delay:.28s!important}
+.grid-3 .card:nth-child(1),.grid-4 .card:nth-child(1){animation-delay:.35s!important}
+.grid-3 .card:nth-child(2),.grid-4 .card:nth-child(2){animation-delay:.44s!important}
+.grid-3 .card:nth-child(3),.grid-4 .card:nth-child(3){animation-delay:.53s!important}
+.grid-4 .card:nth-child(4){animation-delay:.62s!important}
+footer{margin-top:50px;padding:35px 0;border-top:1px solid var(--border);color:var(--muted);font-size:.9rem;animation-delay:.70s!important}
+.f-flex{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+@media(max-width:900px){.grid-3,.grid-4{grid-template-columns:1fr}.about-drawer.open{max-height:950px!important}}
+@media(max-width:768px){.burger{display:block}.nav-menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(18,24,22,.96);backdrop-filter:blur(24px);padding:20px;gap:16px;border-bottom:1px solid var(--border)}.nav-menu.open{display:flex}}
+</style>
+</head>
+
+<body>
+<div class="ambient-bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<nav class="navbar">
+    <div class="container">
+        <a href="index.html" class="brand">Гостиница «Алтай»</a>
+        <button type="button" class="burger" onclick="document.querySelector('.nav-menu').classList.toggle('open')">☰</button>
+        <div class="nav-menu">
+            <a href="index.html" class="nav-link active">Главная</a>
+            <a href="rooms.html" class="nav-link">Номера и Цены</a>
+            <a href="#about" class="nav-link">О нас</a>
+            <a href="#contacts" class="nav-link">Контакты</a>
+        </div>
+    </div>
+</nav>
+<main class="container">
+    <div class="hero">
+        <span class="badge">Барнаул / Проспект Ленина, 52</span>
+        <h1>Уют и комфорт в самом сердце Алтая</h1>
+        <p>Современная гостиница в центре города с панорамными видами, безупречным сервисом и заботой о каждом госте.</p>
+        <a href="rooms.html" class="btn-glass">Подобрать номер</a>
+    </div>
+    <section id="about" class="about-drawer" style="scroll-margin-top:90px">
+        <div class="sec-head">
+            <h2>О гостинице «Алтай»</h2>
+            <p>Гостеприимство в историческом и деловом центре Барнаула с 1957 года</p>
+        </div>
+        <div class="grid-3">
+            <div class="card" style="padding:26px">
+                <span class="lbl">История и стиль</span>
+                <h3 style="font-size:1.15rem">Классика и современный уют</h3>
+                <p style="font-size:.9rem;margin:0">Мы объединили атмосферу легендарного сибирского отеля на проспекте Ленина со свежим дизайнерским ремонтом и тишиной в каждом номере.</p>
+            </div>
+            <div class="card" style="padding:26px">
+                <span class="lbl">Сервис 24/7</span>
+                <h3 style="font-size:1.15rem">Внимание к деталям</h3>
+                <p style="font-size:.9rem;margin:0">Круглосуточная стойка регистрации, быстрый Wi-Fi во всех зонах, помощь с экскурсиями по Горному Алтаю и организация трансфера.</p>
+            </div>
+            <div class="card" style="padding:26px">
+                <span class="lbl">Для бизнеса и отдыха</span>
+                <h3 style="font-size:1.15rem">Всё под рукой</h3>
+                <p style="font-size:.9rem;margin:0">Удобные рабочие места в номерах, сытные завтраки «Шведский стол» с алтайским мёдом и охраняемая парковка во дворе.</p>
+            </div>
+        </div>
+    </section>
+    <section>
+        <div class="sec-head"><h2>Категории номеров</h2><p>Выберите идеальный вариант для отдыха или деловой поездки</p></div>
+        <div class="grid-3">
+            <div class="card">
+                <div class="room-slider">
+                    <img src="std1.jpg" class="active" alt="Стандартный номер">
+                    <img src="std2.jpg" alt="Ванная комната">
+                    <button type="button" class="sl-btn sl-prev">‹</button>
+                    <button type="button" class="sl-btn sl-next">›</button>
+                    <div class="sl-dots"><span class="sl-dot active"></span><span class="sl-dot"></span></div>
+                </div>
+                <span class="lbl">Комфорт</span>
+                <h3>Стандартный</h3>
+                <p>Двуспальная кровать, рабочая зона, собственная ванная комната и Wi-Fi.</p>
+                <span class="price">от 2 500 ₽ <span>/ ночь</span></span>
+                <a href="rooms.html?room=0" class="btn-outline">Забронировать</a>
+            </div>
+            <div class="card">
+                <div class="room-slider">
+                    <img src="dbl1.jpg" class="active" alt="Двухместный номер">
+                    <img src="dbl2.jpg" alt="Ванная комната">
+                    <button type="button" class="sl-btn sl-prev">‹</button>
+                    <button type="button" class="sl-btn sl-next">›</button>
+                    <div class="sl-dots"><span class="sl-dot active"></span><span class="sl-dot"></span></div>
+                </div>
+                <span class="lbl">Для двоих</span>
+                <h3>Двухместный</h3>
+                <p>Две раздельные кровати, мини-холодильник, ТВ и уютная зона отдыха.</p>
+                <span class="price">от 3 200 ₽ <span>/ ночь</span></span>
+                <a href="rooms.html?room=1" class="btn-outline">Забронировать</a>
+            </div>
+            <div class="card">
+                <div class="room-slider">
+                    <img src="lux1.jpg" class="active" alt="Номер Люкс">
+                    <img src="lux2.jpg" alt="Ванная комната">
+                    <button type="button" class="sl-btn sl-prev">‹</button>
+                    <button type="button" class="sl-btn sl-next">›</button>
+                    <div class="sl-dots"><span class="sl-dot active"></span><span class="sl-dot"></span></div>
+                </div>
+                <span class="lbl">Премиум</span>
+                <h3>Люкс</h3>
+                <p>Просторная гостиная, спальня, панорамные окна и расширенное оснащение.</p>
+                <span class="price">от 5 500 ₽ <span>/ ночь</span></span>
+                <a href="rooms.html?room=2" class="btn-outline">Забронировать</a>
+            </div>
+        </div>
+    </section>
+    <section>
+        <div class="sec-head"><h2>Дополнительные услуги</h2><p>Всё для комфортной поездки и отдыха в центре Барнаула</p></div>
+        <div class="grid-4">
+            <div class="card" style="padding:24px"><span class="lbl">7:00 — 10:30</span><h3 style="font-size:1.15rem">Завтрак «Шведский стол»</h3><p style="font-size:.9rem">Горячие блюда, алтайский мёд, свежая выпечка и зерновой кофе.</p><span class="price" style="font-size:1.05rem;margin-bottom:0;color:var(--accent)">600 ₽ / сутки</span></div>
+            <div class="card" style="padding:24px"><span class="lbl">24/7</span><h3 style="font-size:1.15rem">Трансфер до отеля</h3><p style="font-size:.9rem">Встреча в аэропорту Барнаула им. Г. С. Титова или на ж/д вокзале.</p><span class="price" style="font-size:1.05rem;margin-bottom:0;color:var(--accent)">900 ₽</span></div>
+            <div class="card" style="padding:24px"><span class="lbl">Для гостей</span><h3 style="font-size:1.15rem">Охраняемая парковка</h3><p style="font-size:.9rem">Закрытое парковочное место во внутреннем дворе под камерами.</p><span class="price" style="font-size:1.05rem;margin-bottom:0;color:var(--accent)">Бесплатно</span></div>
+            <div class="card" style="padding:24px"><span class="lbl">Гибкий график</span><h3 style="font-size:1.15rem">Ранний заезд / выезд</h3><p style="font-size:.9rem">Заселение с 09:00 или продление номера до 16:00 перед дорогой.</p><span class="price" style="font-size:1.05rem;margin-bottom:0;color:var(--accent)">1 000 ₽</span></div>
+        </div>
+    </section>
+    <section>
+        <div class="sec-head"><h2>Оценки гостей</h2><p>Независимые рейтинги на ведущих туристических площадках</p></div>
+        <div class="grid-4">
+            <div class="card" style="padding:24px"><div class="score">4.8 <span>/ 5</span></div><span class="src">Яндекс Путешествия</span><p style="margin:0;font-size:.88rem">«Отличное расположение и вежливый персонал»</p></div>
+            <div class="card" style="padding:24px"><div class="score">4.7 <span>/ 5</span></div><span class="src">2ГИС</span><p style="margin:0;font-size:.88rem">«Чистые номера, тихо и уютно в центре»</p></div>
+            <div class="card" style="padding:24px"><div class="score">9.1 <span>/ 10</span></div><span class="src">Ostrovok.ru</span><p style="margin:0;font-size:.88rem">«Идеально по соотношению цены и качества»</p></div>
+            <div class="card" style="padding:24px"><div class="score">9.0 <span>/ 10</span></div><span class="src">Суточно.ру</span><p style="margin:0;font-size:.88rem">«Быстрое заселение и свежий ремонт»</p></div>
+        </div>
+    </section>
+    <section>
+        <div class="sec-head"><h2>Расположение в центре Барнаула</h2><p>проспект Ленина, 52 — главная улица города в шаговой доступности от ключевых мест</p></div>
+        <div class="grid-3">
+            <div class="card" style="padding:24px"><span class="lbl">3 минуты пешком</span><h3 style="font-size:1.15rem">Площадь Советов и ЦУМ</h3><p style="font-size:.9rem;margin:0">Деловой и культурный центр города, театры, кофейни и прогулочные аллеи.</p></div>
+            <div class="card" style="padding:24px"><span class="lbl">7 минут на авто</span><h3 style="font-size:1.15rem">Ж/д и Автовокзал</h3><p style="font-size:.9rem;margin:0">Быстрый выезд без пробок по проспекту Ленина и площади Победы.</p></div>
+            <div class="card" style="padding:24px"><span class="lbl">20 минут на авто</span><h3 style="font-size:1.15rem">Аэропорт им. Г. С. Титова</h3><p style="font-size:.9rem;margin:0">Удобный прямой маршрут по Павловскому тракту, доступен трансфер отеля.</p></div>
+        </div>
+    </section>
+</main>
+<footer id="contacts" style="scroll-margin-top:90px">
+    <div class="container f-flex">
+        <div><strong style="color:#fff">Гостиница «Алтай»</strong><br>г. Барнаул, проспект Ленина, 52 / Круглосуточно</div>
+        <div>Телефон: <strong style="color:#fff">+7 (3852) 12-34-56</strong><br>Email: info@hotel-altai-barnaul.ru</div>
+    </div>
+</footer>
+
+<script>
+if(window.location.hash==='#about'){
+    history.replaceState(null,null,window.location.pathname+window.location.search);
+}
+
+document.querySelectorAll('.card').forEach(function(c){
+    c.addEventListener('mousemove',function(e){
+        var r=c.getBoundingClientRect();
+        c.style.setProperty('--mx',(e.clientX-r.left)+'px');
+        c.style.setProperty('--my',(e.clientY-r.top)+'px');
+    });
+});
+
+document.querySelectorAll('.room-slider').forEach(function(slider){
+    var imgs=slider.querySelectorAll('img');
+    var dots=slider.querySelectorAll('.sl-dot');
+    var cur=0;
+    function showSlide(n){
+        cur=(n+imgs.length)%imgs.length;
+        imgs.forEach(function(im,i){im.classList.toggle('active',i===cur);});
+        dots.forEach(function(dt,i){dt.classList.toggle('active',i===cur);});
+    }
+    var prev=slider.querySelector('.sl-prev');
+    var next=slider.querySelector('.sl-next');
+    if(prev)prev.onclick=function(e){e.preventDefault();e.stopPropagation();showSlide(cur-1);};
+    if(next)next.onclick=function(e){e.preventDefault();e.stopPropagation();showSlide(cur+1);};
+});
+
+(function(){
+    var box=document.getElementById('about');
+    var btn=document.querySelector('a[href="#about"]');
+    var home=document.querySelector('.nav-menu a[href="index.html"]');
+    var contactsLink=document.querySelector('a[href="#contacts"]');
+    var contactsFooter=document.getElementById('contacts');
+    var menu=document.querySelector('.nav-menu');
+    if(!box||!btn)return;
+
+    box.classList.remove('open');
+
+    function closeAboutSmooth(){
+        document.body.classList.add('is-closing');
+        box.classList.remove('open');
+        btn.classList.remove('active');
+        if(home)home.classList.add('active');
+        setTimeout(function(){document.body.classList.remove('is-closing');},800);
+    }
+
+    btn.onclick=function(e){
+        e.preventDefault();
+        if(menu)menu.classList.remove('open');
+        var isOpen=!box.classList.contains('open');
+        if(isOpen){
+            box.classList.add('open');
+            btn.classList.add('active');
+            if(home)home.classList.remove('active');
+            requestAnimationFrame(function(){
+                var topPos=box.getBoundingClientRect().top+window.pageYOffset-95;
+                window.scrollTo({top:topPos,behavior:'smooth'});
+            });
+        }else{
+            var nextSec=box.nextElementSibling;
+            var needLock=nextSec&&window.pageYOffset>box.offsetTop;
+            var lockedTop=needLock?nextSec.getBoundingClientRect().top:0;
+            closeAboutSmooth();
+            if(needLock){
+                var t0=performance.now();
+                var aborted=false;
+                function stopLock(){aborted=true;}
+                window.addEventListener('wheel',stopLock,{once:true,passive:true});
+                window.addEventListener('touchstart',stopLock,{once:true,passive:true});
+                function lockView(now){
+                    if(aborted)return;
+                    var diff=nextSec.getBoundingClientRect().top-lockedTop;
+                    if(Math.abs(diff)>0.5)window.scrollBy({top:diff,behavior:'instant'});
+                    if(now-t0<800)requestAnimationFrame(lockView);
+                }
+                requestAnimationFrame(lockView);
+            }
+        }
+    };
+
+    if(home){
+        home.onclick=function(e){
+            if(box.classList.contains('open')){
+                e.preventDefault();
+                closeAboutSmooth();
+                window.scrollTo({top:0,behavior:'smooth'});
+            }
+        };
+    }
+
+    if(contactsLink&&contactsFooter){
+        contactsLink.onclick=function(e){
+            e.preventDefault();
+            if(menu)menu.classList.remove('open');
+            contactsFooter.scrollIntoView({behavior:'smooth',block:'end'});
+        };
+    }
+})();
+</script>
+</body>
+</html>
